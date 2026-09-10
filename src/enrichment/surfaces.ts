@@ -179,6 +179,8 @@ export function renderSiteJsonLd(ctx: RenderCtx) {
             description: `${p.pitch} ${p.bestFor}`,
             price: p.price.replace(/[^0-9.]/g, "") || "0",
             priceCurrency: "USD",
+            url: p.checkoutUrl ?? abs(site, "/#contact"),
+            availability: "https://schema.org/InStock",
             priceSpecification: { "@type": "PriceSpecification", price: p.price, description: p.cadence },
           })),
         },

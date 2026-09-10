@@ -41,6 +41,35 @@ GET  /api/health
 
 Every response carries `Content-Signal: ai-input=yes, search=yes, ai-train=no`.
 
+## Go live
+
+The site runs unchanged on two hosts. Pick one; both read the same code.
+
+### Vercel (recommended: florra.net already lives there)
+
+1. Merge this branch into `main`.
+2. Import the repo: <https://vercel.com/new/import?s=https://github.com/maxflohr-ops/agent-visibility-template>. `vercel.json` carries the build command, output directory and the surface rewrites, so accept the defaults.
+3. Project → Settings → Environment Variables:
+   - `SITE_URL` = `https://cited.florra.net` (absolute links in llms.txt, sitemap, JSON-LD)
+   - `ADMIN_TOKEN` = any long random string (unlocks `GET /api/leads`)
+   - `LEAD_WEBHOOK_URL` = optional; every lead is POSTed there (Zapier, Make, Notion, Airtable)
+   - `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN` = optional; durable lead and audit storage. Without them leads live in memory per instance, so set the webhook at minimum.
+4. Project → Settings → Domains → add `cited.florra.net`. At Squarespace DNS add a CNAME: host `cited`, value `cname.vercel-dns.com`.
+5. Every push to `main` deploys.
+
+### Cloudflare Workers (Workers AI enrichment + KV)
+
+Add repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, set the repo variable `CLOUDFLARE_DEPLOY=true`, and `.github/workflows/deploy-cloudflare.yml` creates the KV namespace and deploys on every push to `main`. A custom domain on Workers needs the zone on Cloudflare; until then it serves from `cited.<account>.workers.dev`.
+
+### Money (Stripe, live mode, Florra account)
+
+| Plan | Stripe object | Checkout |
+|------|---------------|----------|
+| Visible, $1,500 one-time | `prod_VEWpYa4zum3LO9` / `price_1UE3m602QBnOMPfQzzhgdeTv` | <https://buy.stripe.com/7sYcMXfCf6of4Fa0mZaMU0b> |
+| Cited, $1,497 per month | `prod_VEWpqx65MNC6yR` / `price_1UE3mD02QBnOMPfQuXPQ2ERM` | <https://buy.stripe.com/8x228jahV5kbdbG5HjaMU0c> |
+
+Links live in `src/lib/content.ts` (`checkoutUrl` on each plan). Promotion codes are enabled. After payment the buyer sees a confirmation that a human will email within one business day; that email is a human's job, so watch the Stripe inbox.
+
 ## Run it
 
 ```bash

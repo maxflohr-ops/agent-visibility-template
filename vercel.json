@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "pnpm run build:vercel",
+  "outputDirectory": "dist/client",
+  "framework": null,
+  "rewrites": [
+    { "source": "/llms.txt", "destination": "/api/s/llms.txt" },
+    { "source": "/llms-full.txt", "destination": "/api/s/llms-full.txt" },
+    { "source": "/index.json", "destination": "/api/s/index.json" },
+    { "source": "/jsonld", "destination": "/api/s/jsonld" },
+    { "source": "/robots.txt", "destination": "/api/s/robots.txt" },
+    { "source": "/sitemap.xml", "destination": "/api/s/sitemap.xml" },
+    { "source": "/:slug([a-z0-9-]+).md", "destination": "/api/s/:slug.md" },
+    { "source": "/:slug([a-z0-9-]+).jsonld", "destination": "/api/s/:slug.jsonld" }
+  ]
+}

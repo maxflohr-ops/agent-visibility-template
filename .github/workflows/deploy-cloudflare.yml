@@ -1,0 +1,58 @@
+name: Deploy to Cloudflare
+
+# Second deploy path. Vercel deploys on push once the project is imported;
+# this workflow deploys the same code to Cloudflare Workers (with Workers AI
+# and KV) when the two secrets below exist.
+#
+#   CLOUDFLARE_API_TOKEN   token with Workers Scripts:Edit, Workers KV Storage:Edit, Workers AI:Read
+#   CLOUDFLARE_ACCOUNT_ID  from the Cloudflare dashboard sidebar
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-cloudflare
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: ${{ vars.CLOUDFLARE_DEPLOY == 'true' }}
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+
+      - name: Ensure the KV namespace exists and pin its id
+        run: |
+          set -euo pipefail
+          ID=$(pnpm exec wrangler kv namespace list | node -e '
+            let s = ""; process.stdin.on("data", d => s += d).on("end", () => {
+              const list = JSON.parse(s);
+              const hit = list.find(n => n.title.endsWith("VISIBILITY_CACHE"));
+              process.stdout.write(hit ? hit.id : "");
+            });')
+          if [ -z "$ID" ]; then
+            ID=$(pnpm exec wrangler kv namespace create VISIBILITY_CACHE | grep -oE '[a-f0-9]{32}' | head -1)
+          fi
+          echo "VISIBILITY_CACHE id: $ID"
+          node -e '
+            const fs = require("fs");
+            let s = fs.readFileSync("wrangler.jsonc", "utf8");
+            s = s.replace(/"id": "[a-f0-9]{32}"/, `"id": "${process.argv[1]}"`);
+            fs.writeFileSync("wrangler.jsonc", s);' "$ID"
+
+      - run: pnpm run build
+      - run: pnpm exec wrangler deploy

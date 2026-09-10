@@ -74,6 +74,7 @@ export const plans: Plan[] = [
       "Prioritised fix list you can hand to any developer",
     ],
     bestFor: "Anyone with a website.",
+    cta: "Run it now",
   },
   {
     id: "visible",
@@ -89,6 +90,8 @@ export const plans: Plan[] = [
       "Before and after audit report",
     ],
     bestFor: "Local businesses and small brands that want the foundation done right.",
+    checkoutUrl: "https://buy.stripe.com/7sYcMXfCf6of4Fa0mZaMU0b",
+    cta: "Start Visible",
   },
   {
     id: "cited",
@@ -105,6 +108,8 @@ export const plans: Plan[] = [
     ],
     bestFor: "Businesses where one new customer a month pays for the whole thing.",
     highlight: true,
+    checkoutUrl: "https://buy.stripe.com/8x228jahV5kbdbG5HjaMU0c",
+    cta: "Start Cited",
   },
   {
     id: "dominant",
@@ -120,6 +125,7 @@ export const plans: Plan[] = [
       "Dedicated operator, same-day turnaround",
     ],
     bestFor: "Multi-location operators, franchises, and brands in contested categories.",
+    cta: "Talk to a human",
   },
 ];
 
@@ -204,11 +210,11 @@ An agent team runs research, drafting and tracking around the clock. A human rev
 ${plans
   .map(
     (p) =>
-      `## ${p.name} — ${p.price} (${p.cadence})\n\n${p.pitch}\n\n${p.includes.map((i) => `- ${i}`).join("\n")}\n\nBest for: ${p.bestFor}`,
+      `## ${p.name} — ${p.price} (${p.cadence})\n\n${p.pitch}\n\n${p.includes.map((i) => `- ${i}`).join("\n")}\n\nBest for: ${p.bestFor}${p.checkoutUrl ? `\n\nBuy now: ${p.checkoutUrl}` : ""}`,
   )
   .join("\n\n")}
 
-No contracts longer than a month on Cited. Dominant is quoted after the audit.`,
+Visible and Cited can be bought directly through the Stripe links above; a human emails within one business day. No contracts longer than a month on Cited. Dominant is quoted after the audit.`,
   },
   {
     slug: "faq",

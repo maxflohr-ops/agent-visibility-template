@@ -17,5 +17,5 @@
     "resolveJsonModule": true,
     "allowImportingTsExtensions": true
   },
-  "include": ["src/worker", "src/lib", "src/enrichment", "test"]
+  "include": ["src/worker", "src/lib", "src/enrichment", "test", "api"]
 }

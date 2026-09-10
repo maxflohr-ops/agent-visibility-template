@@ -11,7 +11,8 @@
     "deploy": "npm run build && wrangler deploy",
     "preview": "npm run build && vite preview",
     "cf-typegen": "wrangler types",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:vercel": "tsc -b && vite build --mode vercel"
   },
   "dependencies": {
     "hono": "4.11.1",

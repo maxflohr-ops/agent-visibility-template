@@ -57,6 +57,7 @@ export async function enrichResource(env: Env, r: Resource): Promise<EnrichedRes
 
   let enrichment: Enrichment;
   try {
+    if (!env.AI) throw new Error("no ai binding");
     const out = (await env.AI.run(env.AI_MODEL, {
       messages: [
         { role: "system", content: PROMPT },

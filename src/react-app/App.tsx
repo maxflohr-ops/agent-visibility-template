@@ -106,9 +106,15 @@ export default function App() {
                   ))}
                 </ul>
                 <p className="best">Best for: {p.bestFor}</p>
-                <a href={p.id === "audit" ? "#audit" : "#contact"} className={p.highlight ? "btn" : "btn ghost"}>
-                  {p.id === "audit" ? "Run it now" : "Talk to a human"}
-                </a>
+                {p.checkoutUrl ? (
+                  <a href={p.checkoutUrl} className={p.highlight ? "btn" : "btn ghost"} target="_blank" rel="noopener">
+                    {p.cta} · {p.price}
+                  </a>
+                ) : (
+                  <a href={p.id === "audit" ? "#audit" : "#contact"} className={p.highlight ? "btn" : "btn ghost"}>
+                    {p.cta}
+                  </a>
+                )}
               </article>
             ))}
           </div>
