@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTML to Markdown Converter | ScrapperTools</title><meta name="description" content="Paste scraped HTML, get clean Markdown or plain text. Convert raw HTML into clean Markdown or plain text in your browser."><link rel="canonical" href="https://scrappertools.com/tools/html-to-markdown">
+<meta property="og:title" content="HTML to Markdown Converter"><meta property="og:description" content="Paste scraped HTML, get clean Markdown or plain text. Convert raw HTML into clean Markdown or plain text in your browser."><meta property="og:url" content="https://scrappertools.com/tools/html-to-markdown"><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕷️</text></svg>">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"HTML to Markdown Converter","url":"https://scrappertools.com/tools/html-to-markdown","description":"Paste scraped HTML, get clean Markdown or plain text. Convert raw HTML into clean Markdown or plain text in your browser.","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head><body><header><div class="wrap"><a class="logo" href="/">Scrapper<b>Tools</b></a><nav><a href="/tools/html-to-markdown">HTML to Markdown</a><a href="/tools/css-selector-tester">CSS Selector</a><a href="/tools/regex-extractor">Regex Data</a><a href="/tools/json-to-csv">JSON to CSV</a><a href="/#tools">All tools</a></nav></div></header>
+<main><div class="wrap"><h1>HTML to Markdown Converter<span class="tag">free · runs locally</span></h1><p style="color:var(--muted);max-width:720px">Convert raw HTML into clean Markdown or plain text in your browser. Nothing is uploaded. Strips scripts, styles, nav and ads so you keep the content that matters for LLM pipelines, notes, or datasets.</p>
+<div class="tool"><div><div class="panel"><label>HTML</label><textarea id="in" placeholder="&lt;html&gt;...paste page source here..."></textarea>
+<div class="row"><label style="margin:0"><input type="checkbox" id="strip" checked> Strip nav / header / footer / aside</label>
+<select id="mode" style="width:auto"><option value="md">Markdown</option><option value="txt">Plain text</option></select>
+<button class="btn" id="run">Convert</button><button class="btn secondary" id="copy">Copy</button><button class="btn secondary" id="dl">Download</button></div>
+<div class="stat" id="stat"></div><label>Output</label><div class="out" id="out"></div></div><div class="ad leader" data-slot="html-to-markdown-bottom">Ad</div>
+<div class="prose"><h2>About this tool</h2><p>Convert raw HTML into clean Markdown or plain text in your browser. Nothing is uploaded. Strips scripts, styles, nav and ads so you keep the content that matters for LLM pipelines, notes, or datasets. Everything happens in your browser with plain JavaScript. No account, no upload, no limits.</p>
+<h2>Other tools</h2><ul><li><a href="/tools/css-selector-tester">CSS Selector Tester</a> — Test selectors against pasted HTML and see every match instantly.</li><li><a href="/tools/regex-extractor">Regex Data Extractor</a> — Pull emails, prices, URLs, or any pattern out of text. Export CSV.</li><li><a href="/tools/json-to-csv">JSON to CSV Converter</a> — Flatten scraped JSON arrays into spreadsheet-ready CSV.</li><li><a href="/tools/user-agent-generator">User-Agent Generator</a> — Fresh, realistic browser User-Agent strings for rotation.</li><li><a href="/tools/robots-txt-checker">robots.txt Checker</a> — Paste a robots.txt and see if your bot is allowed to fetch a path.</li><li><a href="/tools/proxy-cost-calculator">Proxy Cost Calculator</a> — Estimate monthly proxy spend by pages, page size, and provider rate.</li></ul></div></div>
+<aside><div class="panel aff" data-aff="scraperapi,apify" data-title="Need the HTML fetched for you?"></div><div class="ad" data-slot="html-to-markdown-side">Ad</div><div class="panel"><h4 style="margin:0 0 6px">New scraping tools weekly</h4><p style="margin:0 0 10px;color:var(--muted);font-size:14px">One email when a tool ships. No spam, unsubscribe anytime.</p><form class="sub"><input type="email" required placeholder="you@company.com"><button class="btn" type="submit">Join</button></form><div class="stat"></div></div></aside></div></div></main>
+<footer><div class="wrap"><a href="/">Home</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:hello@scrappertools.com">Contact</a><div style="margin-top:10px">© 2026 ScrapperTools. Free browser-side tools for web scraping. Nothing you paste leaves your device.</div></div></footer>
+<script src="/assets/site.js"></script><script>(function(){var $=function(i){return document.getElementById(i)};
+function conv(){var src=$("in").value;var doc=new DOMParser().parseFromString(src,"text/html");
+["script","style","noscript","iframe","svg","template"].forEach(function(t){doc.querySelectorAll(t).forEach(function(n){n.remove()})});
+if($("strip").checked)["nav","header","footer","aside","form"].forEach(function(t){doc.querySelectorAll(t).forEach(function(n){n.remove()})});
+var md=$("mode").value==="md";
+function walk(n){if(n.nodeType===3)return n.nodeValue.replace(/\s+/g," ");if(n.nodeType!==1)return"";
+var tag=n.tagName.toLowerCase(),c=Array.from(n.childNodes).map(walk).join("");
+if(!md)return /^(p|div|br|h[1-6]|li|tr|section|article|blockquote|pre)$/.test(tag)?c+"\n":c;
+switch(tag){case"h1":case"h2":case"h3":case"h4":case"h5":case"h6":return"\n"+"#".repeat(+tag[1])+" "+c.trim()+"\n\n";
+case"p":case"div":case"section":case"article":return"\n"+c.trim()+"\n\n";case"br":return"\n";case"strong":case"b":return"**"+c.trim()+"**";
+case"em":case"i":return"*"+c.trim()+"*";case"code":return n.parentNode.tagName==="PRE"?c:"`"+c.trim()+"`";case"pre":return"\n```\n"+n.textContent.trim()+"\n```\n\n";
+case"a":var h=n.getAttribute("href");return h?"["+c.trim()+"]("+h+")":c;case"img":return"!["+(n.getAttribute("alt")||"")+"]("+(n.getAttribute("src")||"")+")";
+case"li":var d=0,p=n.parentNode;while(p&&p!==doc.body){if(/^(UL|OL)$/.test(p.tagName))d++;p=p.parentNode}
+var bullet=n.parentNode.tagName==="OL"?(Array.from(n.parentNode.children).indexOf(n)+1)+". ":"- ";return"  ".repeat(Math.max(0,d-1))+bullet+c.trim()+"\n";
+case"ul":case"ol":return"\n"+c+"\n";case"blockquote":return"\n> "+c.trim().replace(/\n/g,"\n> ")+"\n\n";case"hr":return"\n---\n";
+case"tr":return"| "+Array.from(n.children).map(function(x){return walk(x).trim()}).join(" | ")+" |\n";
+case"thead":return c+"|"+Array.from(n.querySelectorAll("th,td")).map(function(){return" --- |"}).join("")+"\n";case"table":return"\n"+c+"\n";default:return c}}
+var out=walk(doc.body||doc).replace(/[ \t]+\n/g,"\n").replace(/\n{3,}/g,"\n\n").trim();$("out").textContent=out;
+$("stat").textContent=(src.length+" chars in → "+out.length+" chars out ("+Math.round(100-out.length/Math.max(1,src.length)*100)+"% smaller)")}
+$("run").onclick=conv;$("copy").onclick=function(){ST.copy($("out").textContent,this)};$("dl").onclick=function(){ST.dl($("mode").value==="md"?"page.md":"page.txt",$("out").textContent)};})();</script></body></html>

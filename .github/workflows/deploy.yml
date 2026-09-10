@@ -1,0 +1,18 @@
+name: Deploy to Cloudflare Workers
+on:
+  push:
+    branches: [main, claude/monetize-scrappertools-cuq2qr]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: python3 build.py
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 8528e4248616159848a936519cdcbbc4
+          command: deploy

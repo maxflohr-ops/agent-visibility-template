@@ -1,0 +1,12 @@
+# ScrapperTools
+
+> Free browser-side web scraping utilities. No upload, no signup.
+
+## Tools
+- [HTML to Markdown Converter](https://scrappertools.com/tools/html-to-markdown): Paste scraped HTML, get clean Markdown or plain text.
+- [CSS Selector Tester](https://scrappertools.com/tools/css-selector-tester): Test selectors against pasted HTML and see every match instantly.
+- [Regex Data Extractor](https://scrappertools.com/tools/regex-extractor): Pull emails, prices, URLs, or any pattern out of text. Export CSV.
+- [JSON to CSV Converter](https://scrappertools.com/tools/json-to-csv): Flatten scraped JSON arrays into spreadsheet-ready CSV.
+- [User-Agent Generator](https://scrappertools.com/tools/user-agent-generator): Fresh, realistic browser User-Agent strings for rotation.
+- [robots.txt Checker](https://scrappertools.com/tools/robots-txt-checker): Paste a robots.txt and see if your bot is allowed to fetch a path.
+- [Proxy Cost Calculator](https://scrappertools.com/tools/proxy-cost-calculator): Estimate monthly proxy spend by pages, page size, and provider rate.
