@@ -1,6 +1,6 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "agent-visibility-template",
+	"name": "cited",
 	"main": "./src/worker/index.ts",
 	"compatibility_date": "2025-10-08",
 	"upload_source_maps": true,
@@ -19,6 +19,7 @@
 			"/llms-full.txt",
 			"/llms.txt",
 			"/robots.txt",
+			"/sitemap.xml",
 			"/*.jsonld",
 			"/*.md"
 		]
@@ -28,15 +29,18 @@
 	},
 	"kv_namespaces": [
 		{
+			// Replace with your own namespace: `wrangler kv namespace create VISIBILITY_CACHE`
 			"binding": "VISIBILITY_CACHE",
 			"id": "2ae25f50540242b6aef64b5fe0418ec3"
 		}
 	],
 	"vars": {
-		"SITE_NAME": "Acme Docs",
-		"SITE_DESCRIPTION": "Product documentation for the Acme platform.",
+		"SITE_NAME": "Cited",
+		"SITE_URL": "https://cited.florra.net",
+		"SITE_DESCRIPTION": "Cited is the AI SEO agency that gets businesses named in ChatGPT, Claude, Perplexity and Google AI answers. Generative Engine Optimization, run by agents, called by humans.",
 		"AI_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
 		"ENRICHMENT_CACHE_TTL": "3600",
+		"AUDIT_CACHE_TTL": "1800",
 		"CONTENT_SIGNAL": "ai-input=yes, search=yes, ai-train=no",
 		"ENABLE_WEB_BOT_AUTH": "false"
 	}

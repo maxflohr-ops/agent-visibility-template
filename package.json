@@ -1,0 +1,32 @@
+{
+  "name": "cited",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Cited — the AI SEO (GEO) agency site that practices what it sells. Cloudflare Worker + React.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "check": "tsc -b && vite build && wrangler deploy --dry-run",
+    "deploy": "npm run build && wrangler deploy",
+    "preview": "npm run build && vite preview",
+    "cf-typegen": "wrangler types",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "hono": "4.11.1",
+    "react": "19.2.1",
+    "react-dom": "19.2.1"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.52.1",
+    "@cloudflare/workers-types": "^4.20260702.1",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.1.1",
+    "typescript": "5.9.3",
+    "vite": "^7.0.0",
+    "vitest": "4.1.10",
+    "wrangler": "4.127.0"
+  }
+}

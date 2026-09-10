@@ -1,0 +1,5 @@
+# Copy to .dev.vars for local dev. Never commit the real file.
+# Optional: forward every lead to a webhook (Zapier, Make, Notion automation, Airtable form endpoint).
+LEAD_WEBHOOK_URL=
+# Optional: bearer token that unlocks GET /api/leads.
+ADMIN_TOKEN=
