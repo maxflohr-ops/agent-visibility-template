@@ -2,6 +2,7 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "scrappertools",
 	"compatibility_date": "2025-10-08",
+	"workers_dev": true,
 	"observability": { "enabled": true },
 	"assets": {
 		"directory": "./public",
